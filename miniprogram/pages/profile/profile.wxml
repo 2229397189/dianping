@@ -1,0 +1,90 @@
+<!-- 我的页面 -->
+<view class="profile-page">
+  <!-- 用户信息区（未登录显示登录按钮） -->
+  <view class="user-header" wx:if="{{!isLoggedIn}}" bindtap="onGoLogin">
+    <image class="avatar" src="/static/images/default-avatar.png" mode="aspectFill" />
+    <view class="user-info">
+      <text class="login-hint">点击登录</text>
+      <text class="login-sub">登录后享受更多服务</text>
+    </view>
+    <text class="arrow">></text>
+  </view>
+
+  <!-- 已登录用户信息 -->
+  <view class="user-header" wx:if="{{isLoggedIn}}">
+    <image class="avatar" src="{{userInfo.icon || '/static/images/default-avatar.png'}}"
+           mode="aspectFill" />
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickName || '黑马用户'}}</text>
+      <text class="user-id">ID: {{userInfo.id}}</text>
+    </view>
+    <text class="logout-btn" bindtap="onLogout">退出</text>
+  </view>
+
+  <!-- 每日签到卡片 -->
+  <view class="card sign-card" wx:if="{{isLoggedIn}}">
+    <view class="sign-header flex-between">
+      <view class="sign-title">
+        <text class="sign-icon">📅</text>
+        <text>每日签到</text>
+      </view>
+      <view class="sign-count-badge">
+        已连续签到 <text class="count-num">{{signCount}}</text> 天
+      </view>
+    </view>
+
+    <!-- 签到日历 -->
+    <view class="sign-calendar">
+      <view class="calendar-week">
+        <text wx:for="{{['一','二','三','四','五','六','日']}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="calendar-days">
+        <view class="day-item {{item === true ? 'signed' : ''}}"
+              wx:for="{{signStatusList}}" wx:key="*this"
+              wx:for-index="idx">
+          <text>{{idx + 1}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 签到按钮 -->
+    <view class="sign-btn {{todaySigned || signing ? 'disabled' : ''}}"
+          bindtap="doSign">
+      {{todaySigned ? '✅ 今日已签到' : (signing ? '签到中...' : '👆 点击签到')}}
+    </view>
+  </view>
+
+  <!-- 关注/粉丝快捷入口 -->
+  <view class="card stats-card" wx:if="{{isLoggedIn}}">
+    <view class="stat-item" bindtap="onGoFollows">
+      <text class="stat-num">--</text>
+      <text class="stat-label">关注</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item" bindtap="onGoFans">
+      <text class="stat-num">--</text>
+      <text class="stat-label">粉丝</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{signCount}}</text>
+      <text class="stat-label">获赞</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单列表 -->
+  <view class="card menu-card">
+    <view class="menu-item" wx:for="{{menuList}}" wx:key="title"
+          data-url="{{item.url}}" bindtap="onMenuTap">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-title">{{item.title}}</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>黑马点评 v1.0.0</text>
+    <text>Powered by SpringBoot + Redis</text>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<!-- 首页 - 附近商铺 -->
+<view class="container">
+  <!-- 类型选择栏 -->
+  <scroll-view class="type-bar" scroll-x enable-flex>
+    <view class="type-item {{currentTypeIndex === index ? 'active' : ''}}"
+          wx:for="{{shopTypes}}" wx:key="id"
+          data-index="{{index}}" bindtap="onTypeTap">
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 商铺列表 -->
+  <view class="shop-list" wx:if="{{shopList.length > 0}}">
+    <view class="shop-card card" wx:for="{{shopList}}" wx:key="id"
+          data-id="{{item.id || item.shopId}}" bindtap="onShopTap">
+      <!-- 图片 -->
+      <image class="shop-img" mode="aspectFill"
+             src="{{item.images[0] || '/static/images/placeholder.png'}}" />
+
+      <!-- 信息区 -->
+      <view class="shop-info">
+        <view class="shop-name text-ellipsis">{{item.name}}</view>
+        <view class="shop-meta">
+          <text class="score">★ {{item.score || 5}}</text>
+          <text class="comments">{{item.comments || 0}}条评论</text>
+          <text class="price">¥{{item.avgPrice || 0}}/人</text>
+        </view>
+        <view class="shop-bottom flex-between">
+          <text class="sales">月售{{item.sales || 0}}</text>
+          <text class="distance text-primary">{{item.distanceStr}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+  <view class="loading" wx:elif="{{noMore && shopList.length > 0}}">
+    <text>-- 没有更多了 --</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && shopList.length === 0}}">
+    <image src="/static/images/empty-shop.png" mode="aspectFit"></image>
+    <view class="text">附近暂无商铺</view>
+    <view class="btn-outline mt-20" style="width:300rpx;margin:0 auto;" bindtap="loadShops">
+      重新加载
+    </view>
+  </view>
+</view>

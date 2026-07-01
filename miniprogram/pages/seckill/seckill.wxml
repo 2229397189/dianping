@@ -1,0 +1,59 @@
+<!-- 秒杀优惠券页面 -->
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <text class="header-icon">⚡</text>
+    <text class="header-title">限时秒杀</text>
+    <text class="header-subtitle">超值优惠 · 手慢无</text>
+  </view>
+
+  <!-- 秒杀券列表 -->
+  <view class="seckill-list" wx:if="{{voucherList.length > 0}}">
+    <view class="seckill-card card" wx:for="{{voucherList}}" wx:key="id">
+      <!-- 券信息 -->
+      <view class="seckill-info">
+        <view class="seckill-price-area">
+          <text class="price-symbol">¥</text>
+          <text class="price-num">{{(item.actualValue / 100).toFixed(0)}}</text>
+          <text class="price-original">¥{{(item.payValue / 100).toFixed(0)}}</text>
+        </view>
+        <view class="seckill-meta">
+          <text class="seckill-title">{{item.title}}</text>
+          <text class="seckill-subtitle">{{item.subTitle}}</text>
+        </view>
+      </view>
+
+      <!-- 倒计时 & 库存 -->
+      <view class="seckill-status">
+        <view class="countdown-row">
+          <text class="status-label">距结束：</text>
+          <text class="countdown-num {{item.statusText !== '进行中' ? 'expired' : ''}}">
+            {{countdownMap[item.id] || '--:--'}}
+          </text>
+        </view>
+        <view class="stock-row">
+          <text class="stock-label">库存：</text>
+          <view class="stock-bar">
+            <view class="stock-fill" style="width: {{item.stock > 0 ? (item.stock / 100 * 100) : 0}}%"></view>
+          </view>
+          <text class="stock-num">{{item.stock || 0}}</text>
+        </view>
+      </view>
+
+      <!-- 秒杀按钮 -->
+      <view class="seckill-btn-wrapper">
+        <view class="seckill-btn {{item.statusText !== '进行中' ? 'disabled' : ''}}"
+              data-id="{{item.id}}" bindtap="onSeckill">
+          {{item.statusText === '进行中' ? (seckilling ? '抢购中...' : '立即抢购') : item.statusText}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && voucherList.length === 0}}">
+    <text class="empty-icon">🎫</text>
+    <text class="text">暂无秒杀活动</text>
+    <text class="hint">敬请期待下一场秒杀~</text>
+  </view>
+</view>

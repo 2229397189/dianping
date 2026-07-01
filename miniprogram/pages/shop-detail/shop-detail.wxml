@@ -1,0 +1,92 @@
+<!-- 商铺详情页 -->
+<view class="container" wx:if="{{!loading}}">
+  <!-- 商铺头部图片轮播 -->
+  <swiper class="shop-banner" indicator-dots autoplay circular>
+    <swiper-item wx:for="{{shop.imagesList}}" wx:key="*this">
+      <image class="banner-img" mode="aspectFill" src="{{item}}" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 基本信息 -->
+  <view class="card info-card">
+    <view class="info-header">
+      <text class="shop-name">{{shop.name}}</text>
+      <view class="score-badge">★ {{shop.score || 5}}</view>
+    </view>
+    <view class="info-row">
+      <text class="price-text">人均 ¥{{shop.avgPrice || 0}}</text>
+      <text class="meta-text">月售{{shop.sales || 0}} · {{shop.comments || 0}}条评价</text>
+    </view>
+    <view class="info-address">
+      <text class="address-icon">📍</text>
+      <text class="address-text text-ellipsis">{{shop.address || '地址未知'}}</text>
+    </view>
+    <view class="info-hours">
+      <text>🕐 营业时间：{{shop.openHours || '全天'}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <view class="action-btn" bindtap="onNavigate">
+      <text class="action-icon">🧭</text>
+      <text>导航</text>
+    </view>
+    <view class="action-btn" bindtap="onCallPhone">
+      <text class="action-icon">📞</text>
+      <text>电话</text>
+    </view>
+  </view>
+
+  <!-- 优惠券列表 -->
+  <view class="card section-card" wx:if="{{vouchers.length > 0}}">
+    <view class="section-title">本店优惠</view>
+    <view class="voucher-list">
+      <view class="voucher-item {{item.type === 3 ? 'seckill' : ''}}"
+            wx:for="{{vouchers}}" wx:key="id"
+            data-voucher="{{item}}" bindtap="onVoucherTap">
+        <view class="voucher-left">
+          <text class="voucher-value">¥{{(item.actualValue / 100).toFixed(0)}}</text>
+          <text class="voucher-condition">满{{(item.payValue / 100).toFixed(0)}}可用</text>
+        </view>
+        <view class="voucher-right">
+          <text class="voucher-title">{{item.title}}</text>
+          <text class="voucher-subtitle">{{item.subTitle}}</text>
+          <view class="voucher-tag {{item.type === 3 ? 'tag-hot' : ''}}">
+            {{item.type === 1 ? '代金券' : item.type === 2 ? '折扣券' : '⚡ 秒杀'}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 探店笔记 -->
+  <view class="card section-card" wx:if="{{blogs.length > 0}}">
+    <view class="section-title flex-between">
+      <text>探店笔记</text>
+      <text class="more-link" bindtap="onBlogList">查看全部 ></text>
+    </view>
+    <view class="blog-preview" wx:for="{{blogs}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onBlogTap">
+      <image class="blog-cover" mode="aspectFill"
+             src="{{item.imagesList[0] || '/static/images/placeholder.png'}}" />
+      <view class="blog-info">
+        <text class="blog-title text-ellipsis">{{item.title}}</text>
+        <view class="blog-meta">
+          <text class="blog-author">{{item.nickName || '匿名'}}</text>
+          <text class="blog-likes">❤️ {{item.liked || 0}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{blogs.length === 0 && !loading}}">
+    <text class="text">暂无探店笔记，快来分享吧~</text>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

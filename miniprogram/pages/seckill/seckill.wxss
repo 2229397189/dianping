@@ -1,0 +1,60 @@
+/* 秒杀页样式 */
+.page-header {
+  text-align: center;
+  padding: 40rpx 0 30rpx;
+}
+.header-icon { font-size: 56rpx; }
+.header-title { font-size: 44rpx; font-weight: bold; color: #e74c3c; display: block; margin-top: 8rpx; }
+.header-subtitle { font-size: 26rpx; color: #999; margin-top: 6rpx; }
+
+.seckill-card { padding: 28rpx; margin-bottom: 20rpx; border: 2rpx solid #ffeaea; position: relative; overflow: hidden; }
+.seckill-card::before {
+  content: 'HOT';
+  position: absolute;
+  top: 16rpx;
+  right: -28rpx;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 18rpx;
+  padding: 4rpx 40rpx;
+  transform: rotate(45deg);
+}
+
+.seckill-info { display: flex; align-items: center; margin-bottom: 20rpx; }
+.seckill-price-area { margin-right: 24rpx; }
+.price-symbol { font-size: 28rpx; color: #e74c3c; font-weight: bold; }
+.price-num { font-size: 64rpx; color: #e74c3c; font-weight: bold; line-height: 1; }
+.price-original { font-size: 24rpx; color: #999; text-decoration: line-through; margin-left: 8rpx; vertical-align: top; }
+
+.seckill-meta { flex: 1; }
+.seckill-title { font-size: 32rpx; font-weight: bold; color: #333; display: block; }
+.seckill-subtitle { font-size: 24rpx; color: #999; margin-top: 6rpx; display: block; }
+
+.seckill-status { margin-bottom: 20rpx; }
+.countdown-row { display: flex; align-items: center; margin-bottom: 10rpx; }
+.status-label { font-size: 24rpx; color: #666; }
+.countdown-num { font-size: 36rpx; font-weight: bold; color: #e74c3c; letter-spacing: 2rpx; font-family: monospace; }
+.countdown-num.expired { color: #ccc; }
+
+.stock-row { display: flex; align-items: center; }
+.stock-label { font-size: 22rpx; color: #999; margin-right: 10rpx; }
+.stock-bar { flex: 1; height: 12rpx; background: #eee; border-radius: 6rpx; overflow: hidden; margin-right: 10rpx; }
+.stock-fill { height: 100%; background: linear-gradient(90deg, #f36e45, #ff976a); border-radius: 6rpx; transition: width 0.3s; }
+.stock-num { font-size: 22rpx; color: #e74c3c; font-weight: bold; }
+
+.seckill-btn-wrapper { text-align: right; }
+.seckill-btn {
+  display: inline-block;
+  padding: 18rpx 60rpx;
+  background: linear-gradient(135deg, #e74c3c, #f36e45);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 44rpx;
+  letter-spacing: 4rpx;
+}
+.seckill-btn.disabled { background: #ccc; color: #999; }
+
+.empty-state { text-align: center; padding: 120rpx 40rpx; }
+.empty-icon { font-size: 80rpx; display: block; margin-bottom: 20rpx; }
+.hint { display: block; font-size: 24rpx; color: #ccc; margin-top: 12rpx; }

@@ -1,0 +1,58 @@
+/* 博客详情样式 */
+
+/* 作者栏 */
+.author-bar { display: flex; align-items: center; padding: 24rpx; margin-bottom: 16rpx; }
+.author-avatar { width: 80rpx; height: 80rpx; border-radius: 50%; margin-right: 20rpx; flex-shrink: 0; }
+.author-info { flex: 1; display: flex; flex-direction: column; }
+.author-name { font-size: 30rpx; font-weight: bold; color: #333; }
+.publish-time { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+
+.follow-btn {
+  padding: 10rpx 28rpx;
+  border: 1rpx solid #f36e45;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #f36e45;
+}
+.follow-btn.followed {
+  background: #f5f5f5;
+  border-color: #ccc;
+  color: #999;
+}
+
+/* 标题 */
+.blog-title { font-size: 40rpx; font-weight: bold; color: #333; line-height: 1.5; display: block; }
+
+/* 图片 */
+.img-swiper { height: 600rpx; border-radius: 16rpx; overflow: hidden; }
+.detail-img { width: 100%; }
+
+/* 正文 */
+.content-card { line-height: 1.8; font-size: 30rpx; color: #555; }
+.blog-content image { max-width: 100% !important; }
+
+/* 关联商铺 */
+.shop-link-card { padding: 28rpx; }
+.shop-link-header { display: flex; justify-content: space-between; align-items: center; font-size: 30rpx; font-weight: bold; color: #333; }
+.arrow { color: #ccc; }
+.shop-link-hint { font-size: 24rpx; color: #999; margin-top: 8rpx; }
+
+/* 点赞操作 */
+.like-action { text-align: center; padding: 32rpx; }
+.like-btn { display: inline-flex; align-items: center; gap: 12rpx; padding: 20rpx 48rpx; border-radius: 50rpx; background: #fff5f0; }
+.like-btn.active { background: #ffeaea; }
+.like-icon { font-size: 44rpx; }
+.like-count { font-size: 32rpx; font-weight: bold; color: #f36e45; }
+.like-hint { display: block; font-size: 24rpx; color: #999; margin-top: 12rpx; }
+
+/* 排行榜 */
+.rank-card { margin-top: 16rpx; }
+.section-title { font-size: 32rpx; font-weight: bold; color: #333; margin-bottom: 20rpx; }
+.rank-item { padding: 16rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.rank-item:last-child { border-bottom: none; }
+.rank-left { gap: 12rpx; }
+.rank-num { width: 40rpx; text-align: center; font-size: 28rpx; color: #999; font-weight: bold; }
+.rank-num.top { color: #f36e45; }
+.rank-avatar { width: 52rpx; height: 52rpx; border-radius: 50%; }
+.rank-name { font-size: 28rpx; color: #333; }
+.rank-badge { font-size: 32rpx; }

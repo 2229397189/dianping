@@ -1,0 +1,52 @@
+<!-- 关注列表页面 -->
+<view class="container">
+  <!-- 页面头部说明 -->
+  <view class="page-tip card" wx:if="{{type === 'common'}}">
+    <text>💡 以下是你和对方都关注的用户（基于Redis Set交集计算）</text>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list" wx:if="{{list.length > 0}}">
+    <view class="user-item card" wx:for="{{list}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onUserTap">
+      <!-- 头像 -->
+      <image class="user-avatar" src="{{item.icon || '/static/images/default-avatar.png'}}"
+             mode="aspectFill" />
+
+      <!-- 信息区 -->
+      <view class="user-info">
+        <text class="user-name">{{item.nickName || ('用户' + item.id)}}</text>
+        <text class="user-desc" wx:if="{{type === 'fans'}}">关注了你</text>
+        <text class="user-desc" wx:elif="{{type === 'common'}}">共同关注</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-area">
+        <!-- 共同关注特有：查看更多共同关注 -->
+        <view class="common-btn" wx:if="{{type !== 'common'}}"
+              data-id="{{item.id}}" catchtap="onViewCommon">
+          查看共同关注
+        </view>
+        <!-- 关注/取消关注按钮 -->
+        <view class="follow-btn {{item.isFollowed ? 'followed' : ''}}"
+              data-id="{{item.id}}" catchtap="onToggleFollow">
+          {{item.isFollowed ? '已关注' : '+ 关注'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}"><text>加载中...</text></view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon" wx:if="{{type === 'follows'}}">🔍</text>
+    <text class="empty-icon" wx:elif="{{type === 'fans'}}">👥</text>
+    <text class="empty-icon" wx:else">🤝</text>
+    <text class="text" wx:if="{{type === 'follows'}}">还没有关注任何人</text>
+    <text class="text" wx:elif="{{type === 'fans'}}">还没有粉丝</text>
+    <text class="text" wx:else">暂无共同关注</text>
+    <text class="hint" wx:if="{{type === 'follows'}}">去探店发现有趣的达人吧~</text>
+  </view>
+</view>

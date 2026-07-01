@@ -1,0 +1,71 @@
+<!-- 博客详情页 -->
+<view class="container" wx:if="{{!loading && blog}}">
+  <!-- 作者信息栏 -->
+  <view class="author-bar card">
+    <image class="author-avatar" src="{{blog.icon || '/static/images/default-avatar.png'}}"
+           mode="aspectFill" bindtap="onUserTap" />
+    <view class="author-info" bindtap="onUserTap">
+      <text class="author-name">{{blog.nickName || '匿名用户'}}</text>
+      <text class="publish-time">{{blog.createTime}} 发布</text>
+    </view>
+    <view class="follow-btn {{isFollowed ? 'followed' : ''}}" bindtap="onToggleFollow">
+      {{isFollowed ? '已关注' : '+ 关注'}}
+    </view>
+  </view>
+
+  <!-- 标题 -->
+  <view class="card">
+    <text class="blog-title">{{blog.title || '探店分享'}}</text>
+  </view>
+
+  <!-- 图片轮播 -->
+  <swiper class="img-swiper" indicator-dots circular autoplay
+          wx:if="{{imagesList.length > 0}}">
+    <swiper-item wx:for="{{imagesList}}" wx:key="*this">
+      <image class="detail-img" mode="widthFix"
+             src="{{item}}" data-url="{{item}}" bindtap="onPreviewImage" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 正文内容 -->
+  <view class="card content-card" wx:if="{{blog.content}}">
+    <rich-text nodes="{{blog.content}}" class="blog-content"></rich-text>
+  </view>
+
+  <!-- 关联商铺卡片 -->
+  <view class="card shop-link-card" wx:if="{{blog.shopId}}" bindtap="onShopTap">
+    <view class="shop-link-header">
+      <text>🏪 关联商铺</text>
+      <text class="arrow">></text>
+    </view>
+    <text class="shop-link-hint">点击查看商铺详情和优惠</text>
+  </view>
+
+  <!-- 点赞操作区 -->
+  <view class="like-action card">
+    <view class="like-btn {{isLiked ? 'active' : ''}}" bindtap="onToggleLike">
+      <text class="like-icon">{{isLiked ? '❤️' : '🤍'}}</text>
+      <text class="like-count">{{blog.liked || 0}}</text>
+    </view>
+    <text class="like-hint">{{isLiked ? '已点赞' : '点击点赞'}}</text>
+  </view>
+
+  <!-- Top5点赞排行榜 -->
+  <view class="card rank-card" wx:if="{{likeTop5.length > 0}}">
+    <view class="section-title">🏆 点赞排行 Top5</view>
+    <view class="rank-list">
+      <view class="rank-item flex-between" wx:for="{{likeTop5}}" wx:key="id"
+            wx:for-index="idx">
+        <view class="rank-left flex-center">
+          <text class="rank-num {{idx < 3 ? 'top' : ''}}">{{idx + 1}}</text>
+          <image class="rank-avatar" src="{{item.icon || '/static/images/default-avatar.png'}}" />
+          <text class="rank-name">{{item.nickName || '用户'}}</text>
+        </view>
+        <text class="rank-badge" wx:if="{{idx === 0}}">👑</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}"><text>加载中...</text></view>
